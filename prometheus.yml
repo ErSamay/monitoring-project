@@ -1,0 +1,19 @@
+# prometheus.yml - tells Prometheus where to collect metrics from
+
+global:
+  scrape_interval: 15s     # How often to scrape targets
+  evaluation_interval: 15s # How often to evaluate rules
+
+# Where to scrape metrics from
+scrape_configs:
+  # Prometheus monitoring itself
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # Our FastAPI application
+  - job_name: 'fastapi-app'
+    static_configs:
+      - targets: ['fastapi-app:8000']  # Docker service name and port
+    metrics_path: '/metrics'           # Where our app exposes metrics
+    scrape_interval: 5s               # Scrape more frequently for demo
